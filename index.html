@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoApps — Open-Source Web Apps</title>
+  <meta name="description" content="All your open-source web apps, accessible in one minimal, animated hub." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%236366f1'/><stop offset='100%25' stop-color='%23ec4899'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui, sans-serif' font-size='52' font-weight='700'>J</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>J</span>
+          <div class="brand-glow"></div>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">JoApps</h1>
+            <span class="count-pill" id="app-count">0 apps</span>
+          </div>
+          <p class="brand-subtitle">Open-source web apps, crafted &amp; collected in one place.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="view-toggle-btn" type="button" title="Toggle grid/list view" aria-label="Toggle view">
+          <svg id="view-icon-grid" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1.2" />
+            <rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1.2" />
+            <rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1.2" />
+            <rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1.2" />
+          </svg>
+          <svg id="view-icon-list" class="hidden" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M3 4h10M3 8h10M3 12h10" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle-btn" type="button" title="Toggle theme" aria-label="Toggle light or dark theme">
+          <svg id="theme-icon-sun" class="hidden" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9" />
+          </svg>
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.3 9.7A5.5 5.5 0 0 1 6.3 2.7a5.5 5.5 0 1 0 7 7Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Search and filter apps">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="7" cy="7" r="4.8" />
+          <path d="m10.7 10.7 3.1 3.1" />
+        </svg>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search apps, tags, or descriptions..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="kbd" id="search-kbd">/</kbd>
+      </div>
+
+      <nav class="categories-wrap" aria-label="Categories">
+        <div class="categories" id="category-filters">
+          <div class="cat-indicator" id="cat-indicator" aria-hidden="true"></div>
+        </div>
+      </nav>
+    </section>
+
+    <main id="apps-container" class="apps-grid" aria-live="polite"></main>
+
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon" aria-hidden="true">✦</div>
+      <p class="empty-title">No matching apps</p>
+      <p class="empty-desc">Try a different keyword or clear the active filter.</p>
+      <button class="secondary-btn" id="reset-filters-btn" type="button">Reset filters</button>
+    </div>
+
+    <footer class="footer">
+      <span>Open-source collection · Edit <code>apps.js</code> to customize</span>
+      <span class="footer-right">Press <kbd class="kbd-inline">/</kbd> or <kbd class="kbd-inline">⌘K</kbd> to search</span>
+    </footer>
+  </div>
+
+  <script src="apps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
